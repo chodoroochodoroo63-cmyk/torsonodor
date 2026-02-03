@@ -1,0 +1,182 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ээждээ Төрсөн өдөр 🌟🎂</title>
+
+<style>
+body{
+  margin:0;font-family:system-ui,sans-serif;
+  background:linear-gradient(135deg,#ffe6f2,#fff7fb,#ffe6f2);
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;color:#333;
+}
+.card{
+  background:rgba(255,255,255,0.95);padding:28px;border-radius:24px;
+  max-width:420px;width:92%;text-align:center;
+  box-shadow:0 0 40px #ffb6c1aa
+}
+h2{color:#ff4d88;margin:.3em 0;text-shadow:0 0 8px #ff99bbaa}
+p{line-height:1.7;color:#444}
+button{
+  padding:12px 24px;border:0;border-radius:26px;
+  background:#ff8fb1;color:#fff;font-size:16px;margin:6px;
+  cursor:pointer;
+  box-shadow:0 4px 10px #ffb6c1aa;
+}
+.fade{opacity:0;animation:fade 1s forwards}
+@keyframes fade{to{opacity:1}}
+
+.heart{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-size:20px;cursor:pointer;animation:float 4s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-60%) scale(1.3)}}
+
+.confetti{
+  position:fixed;width:10px;height:10px;border-radius:50%;
+  top:-10px;opacity:.9;transform:rotate(45deg);
+  animation:conf 3s linear forwards;
+}
+@keyframes conf{to{transform:translate(calc(-50vw + 50%),120vh) rotate(360deg);opacity:0}}
+
+.check{opacity:.3;cursor:pointer}
+.check.done{opacity:1}
+.small{font-size:13px;color:#666}
+
+/* Амьтад + banner */
+.animal{
+  position:fixed;font-size:30px;
+  top:-50px;opacity:0;
+  animation:animalDrop 4s linear forwards;
+}
+@keyframes animalDrop{0%{top:-50px;opacity:0}50%{opacity:1}100%{top:80vh;opacity:1}}
+.banner{
+  position:fixed;top:0;width:100%;text-align:center;font-size:22px;
+  color:#fff;text-shadow:0 0 12px #ff69b4;font-weight:bold;
+  opacity:0;animation:bannerDrop 4s forwards;
+}
+@keyframes bannerDrop{0%{top:-50px;opacity:0}50%{opacity:1}100%{top:30px;opacity:1}}
+</style>
+
+<div class="card" id="c">
+  <h2>Ээжийн Төрсөн өдөр 🌟🎂</h2>
+  <p id="daily"></p>
+  <button onclick="start()">Мэндчилгээ унших</button>
+</div>
+
+<audio id="bgm" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Play background music
+const bgm=document.getElementById('bgm');
+bgm.volume=0.3;
+
+// Daily blessing
+const dailyTexts=[
+"Өнөөдөр ч таныг инээлгэхийг хүсэж байна 🤍",
+"Таны хайр надад хангалттай.",
+"Ээж ээ, та бол миний амар тайван.",
+"Танд баярлалаа гэж өдөр бүр хэлмээр санагддаг."
+];
+daily.innerText=dailyTexts[new Date().getDay()%dailyTexts.length];
+
+// Hearts click effect (multilayer)
+function createHeart(x,y){
+  for(let i=0;i<3;i++){
+    let h=document.createElement('div');
+    h.className='heart'; h.textContent='🖤';
+    h.style.left=(x + Math.random()*30-15)+'px';
+    h.style.top=(y + Math.random()*30-15)+'px';
+    h.style.fontSize=24+Math.random()*12+'px';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),2000);
+  }
+}
+
+// Confetti
+function confetti(n=30){
+  for(let i=0;i<n;i++){
+    let c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=`hsl(${Math.random()*360},80%,70%)`;
+    c.style.animationDuration=2+Math.random()*2+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+// Animals + banner
+function animalsBanner(){
+  const list=['🐶','🐱','🐰','🐼','🦊'];
+  for(let i=0;i<5;i++){
+    let a=document.createElement('div');
+    a.className='animal';
+    a.textContent=list[Math.floor(Math.random()*list.length)];
+    a.style.left=(10+i*18)+'vw';
+    document.body.appendChild(a);
+    setTimeout(()=>a.remove(),4000);
+  }
+  let b=document.createElement('div');
+  b.className='banner';
+  b.textContent='🎉 Төрсөн өдрийн мэнд ээ, ээжээ! 🎉';
+  document.body.appendChild(b);
+  setTimeout(()=>b.remove(),5000);
+}
+
+// Memories / message
+let step=0;
+const memories=[
+"Гомдоосон зүйл байвал уучлаарай, би 3-р бэлэгтэй"
+];
+
+function start(){
+  bgm.play();
+  confetti(); animalsBanner();  
+  c.innerHTML=`
+    <h2 class="fade">Ээж минь 🎂🌟</h2>
+    <p class="fade" style="animation-delay:.3s">
+      Таны төрсөн өдөрт зориулж энэхүү жижигхэн мессежийг бичлээ.<br>
+      Та үргэлж надад амьдралын хамгийн дулаан орон зай байсан.
+    </p>
+
+    <button onclick="nextMem()">Дурсамж ➜</button>
+
+    <div id="mem"></div>
+
+    <p class="fade" style="animation-delay:1.2s">
+      Талархлын жагсаалт:
+    </p>
+    <p class="check" onclick="this.classList.add('done')">✔ намайг ойлгосонд</p>
+    <p class="check" onclick="this.classList.add('done')">✔ намайг хүлээсээр ирсэнд</p>
+    <p class="check" onclick="this.classList.add('done')">✔ намайг хамгаалсанд</p>
+
+    <p class="fade" style="animation-delay:2.5s">
+      🌱 Би ирээдүйд ч таныг ганцааранг нь үлдээхгүй.
+    </p>
+
+    <p class="fade" style="animation-delay:3.2s">
+      <b>Ээж ээ, би танд маш их хайртай 🌷</b>
+    </p>
+
+    <p class="small">Та миний амьдралын хамгийн дулаан газар.</p>
+  `;
+}
+
+// Memories button
+function nextMem(){
+  if(step<memories.length){
+    mem.innerHTML+=`<p class="fade">${memories[step]}</p>`;
+    step++;
+  }
+}
+
+// Click anywhere for hearts, confetti, animals/banner
+document.body.addEventListener('click', function(e){
+  createHeart(e.clientX,e.clientY);
+  confetti();
+  animalsBanner();
+});
+</script>
